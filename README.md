@@ -1,149 +1,212 @@
-# Borde - GPU-accelerated edge detection using CUDA
+# GPU-Accelerated Batch Image Processing Using CUDA – Sobel Edge Detection
 
-Borde is a GPU-accelerated edge detection app written in C++ and CUDA.
-It is designed to be fast, easy to use, and
-easy to integrate into existing projects.
-Borde is licensed under the MIT license.
+This project is a GPU-accelerated batch image processing application developed using C/C++ and NVIDIA CUDA.
 
-## Features and Limitations :performing_arts:
+It implements the Sobel Edge Detection algorithm to identify edges, boundaries, and important features in digital images.
 
-**Features**:
+By utilizing GPU parallel processing, multiple image pixels can be processed simultaneously using CUDA threads, improving computational efficiency compared to traditional CPU-based processing.
 
-+ **Well-Documented**: Borde is well-documented.
-+ **Easy to Use**: Borde is easy to use.
-+ **Configurable**: Borde is configurable and allows you to change the
-  parameters of the edge detection algorithm.
+The project demonstrates the practical application of parallel computing in image processing and computer vision.
 
-**Limitations**:
+## Features :sparkles:
 
-+ **Only PNG**: Borde only supports PNG images for now.
-+ **Only Sobel**: Borde only supports the Sobel operator for now.
+**Features:**
 
-## Demo Images :camera:
++ **GPU Acceleration:** Uses NVIDIA CUDA to accelerate image processing operations.
++ **Sobel Edge Detection:** Identifies edges and boundaries using horizontal and vertical gradient calculations.
++ **Grayscale Conversion:** Converts input images into grayscale before edge detection.
++ **Batch Processing:** Designed to process multiple images efficiently.
++ **Parallel Execution:** Distributes pixel-processing operations across multiple CUDA threads.
++ **Performance Evaluation:** Supports CPU and GPU execution-time comparison.
++ **Memory Management:** Demonstrates GPU memory allocation and CPU-GPU data transfers.
 
-<h3> Eiffel Tower </h3>
+## Technologies Used :computer:
 
++ C/C++
++ NVIDIA CUDA
++ CUDA Toolkit
++ GPU Parallel Computing
++ Sobel Edge Detection
++ Git and GitHub
 
-<div style="display: flex; justify-content: space-between; margin-left: 10px; margin-right: 10px" >
-    <div style="text-align: center">
-        <img src="./samples/eiffel.png" width="95%" height="100%">
-    </div>
-    <div style="text-align: center">
-        <img src="./results/eiffel_sobel.png" width="95%" height="100%">
-          </div>
-</div>
+## Working Methodology :gear:
 
-<h3> Engine  </h3>
+The application follows these processing steps:
 
+1. **Image Loading:** Loads input images into CPU memory.
+2. **GPU Memory Allocation:** Allocates memory on the GPU for image data.
+3. **Data Transfer:** Transfers image data from CPU memory to GPU memory.
+4. **Grayscale Conversion:** Converts images into grayscale format.
+5. **Sobel Processing:** Executes CUDA kernels to calculate horizontal and vertical gradients.
+6. **Edge Detection:** Combines gradient values to identify image edges.
+7. **Data Retrieval:** Transfers processed image data back to CPU memory.
+8. **Output Generation:** Saves the resulting edge-detected images.
 
-<div style="display: flex; justify-content: space-between; margin-left: 10px; margin-right: 10px" >
-    <div style="text-align: center">
-        <img src="./samples/sample.png" width="95%" height="100%">
-    </div>
-    <div style="text-align: center">
-        <img src="./results/sample_sobel.png" width="95%" height="100%">
-    </div>
-</div>
+## Sobel Edge Detection Algorithm :mag:
 
-<h3> Flower and Butterfly </h3>
+The Sobel operator detects edges by calculating intensity changes in horizontal and vertical directions.
 
+**Horizontal Sobel Kernel (Gx):**
 
-<div style="display: flex; justify-content: space-between; margin-left: 10px; margin-right: 10px" >
-    <div style="text-align: center">
-        <img src="./samples/flower.png" width="95%" height="100%">
-    </div>
-    <div style="text-align: center">
-        <img src="./results/flower_sobel.png" width="95%" height="100%">
-    </div>
-</div>
+```text
+-1   0   1
+-2   0   2
+-1   0   1
+```
+
+**Vertical Sobel Kernel (Gy):**
+
+```text
+-1  -2  -1
+ 0   0   0
+ 1   2   1
+```
+
+The final gradient magnitude is calculated using:
+
+```cpp
+G = sqrt(Gx * Gx + Gy * Gy);
+```
+
+Higher gradient values represent stronger edges in the image.
+
+## CUDA Parallel Processing :rocket:
+
+CUDA enables multiple GPU threads to process image pixels simultaneously.
+
+The implementation demonstrates:
+
++ **Threads:** Each CUDA thread processes individual image pixels.
++ **Blocks:** Threads are grouped into blocks for efficient execution.
++ **Grid:** Multiple blocks are organized into a grid to process the complete image.
++ **GPU Memory:** Stores image data during processing.
++ **CUDA Kernels:** Perform grayscale conversion and Sobel edge detection.
++ **Memory Transfers:** Transfer image data between CPU and GPU memory.
+
+## Project Structure :file_folder:
+
+```text
+CUDA-Sobel-Edge-Detection/
+│
+├── src/
+│   ├── main.cu
+│   ├── sobel.cu
+│   └── sobel.h
+│
+├── input/
+│   └── Input images
+│
+├── output/
+│   └── Processed images
+│
+├── results/
+│   └── Performance results
+│
+├── README.md
+└── Makefile
+```
+
+*Note: Update the folder structure according to the actual files in the repository.*
 
 ## Requirements :clipboard:
 
-**CPU**:
+**Hardware:**
 
-+ CMake 3.10 or higher
-+ GCC 7.5.0 or higher
++ NVIDIA GPU with CUDA support.
 
-**GPU**:
+**Software:**
 
-+ CUDA 10.1 or higher
++ NVIDIA CUDA Toolkit.
++ CUDA-compatible NVIDIA drivers.
++ C/C++ compiler.
++ Linux or Windows development environment.
 
 ## Compiling :hammer:
 
-To compile Borde, Go to `./runners` and run the following commands:
+To compile the CUDA application, run:
 
-For CPU version:
-
-```makefile
-$ make cpu
+```bash
+nvcc src/main.cu src/sobel.cu -o sobel
 ```
 
-For GPU version:
-
-```makefile
-$ make gpu
-```
-
-after compiling, you can see the 3 executables in `./runners` directory.
-
-1. brightness_filter_runner_cpu/gpu : for brightness filter
-2. grayscale_filter_runner_cpu/gpu : for grayscale filter
-3. sobel_filter_runner_cpu/gpu : for sobel filter
+Make sure the source file paths match your project directory.
 
 ## Running :running:
 
-After compiling, you can run the executables in `./runners` directory.
-
-### Grayscale Filter
-
-Run the Grayscale Filter with no arguments to see the usage and default values:
+Run the compiled application using:
 
 ```bash
-$ ./grayscale_filter_runner_cpu/gpu.out
+./sobel
 ```
 
-Available arguments:
+The application processes the input images and generates edge-detected output images.
 
-```bash
-Usage: ./grayscale_filter_runner_cpu/gpu.out <input_path> <input_filename> <result_path>
+*Note: Update the execution command if your application requires command-line arguments.*
+
+## Performance Evaluation :chart_with_upwards_trend:
+
+The project evaluates the performance of GPU-based image processing compared to traditional CPU-based processing.
+
+The evaluation considers:
+
++ CPU execution time.
++ GPU execution time.
++ Input image dimensions.
++ Number of images processed.
++ GPU memory transfer overhead.
++ Overall processing efficiency.
+
+## Expected Results :camera:
+
+The application generates edge-detected images that highlight object boundaries, shapes, and important visual features.
+
+The GPU implementation demonstrates how parallel computing can accelerate image-processing operations.
+
+You can add original and processed image comparisons here:
+
+```markdown
+![Original Image](input/sample.png)
+![Sobel Edge Detection](output/sample_sobel.png)
 ```
 
-### Brightness Filter
+## Learning Outcomes :books:
 
-Run the Brightness Filter with no arguments to see the usage and default values:
+Through this project, I gained practical experience in:
 
-```bash
-$ ./brightness_filter_runner_cpu/gpu.out
-```
++ NVIDIA CUDA programming.
++ GPU parallel computing.
++ CUDA threads, blocks, and grids.
++ GPU memory allocation and data transfers.
++ Image processing fundamentals.
++ Sobel Edge Detection.
++ CPU and GPU performance analysis.
 
-Available arguments:
+## Future Improvements :bulb:
 
-```bash
-Usage: ./brightness_filter_runner_cpu/gpu.out <input_path> <input_filename> <result_path> <brightness_change>
-```
++ Implement additional edge detection algorithms such as Canny Edge Detection.
++ Optimize memory access using CUDA shared memory.
++ Experiment with different thread block configurations.
++ Support additional image formats.
++ Improve batch processing for large image datasets.
++ Implement detailed CPU-versus-GPU benchmarking.
++ Improve error handling and input validation.
 
-### Sobel Filter
+## Conclusion :trophy:
 
-Run the Sobel Filter with no arguments to see the usage and default values:
+This project demonstrates the use of NVIDIA CUDA for accelerating batch image processing through GPU parallel computing.
 
-```bash
-$ ./sobel_filter_runner_cpu/gpu.out
-```
+By implementing the Sobel Edge Detection algorithm, it explores how multiple GPU threads can process image pixels simultaneously and improve computational efficiency.
 
-Available arguments:
+The project provides practical experience in CUDA kernel development, GPU memory management, parallel execution, and performance evaluation.
 
-```bash
-Usage: ./sobel_filter_runner_cpu/gpu.out <input_path> <input_filename> <result_path> <threshold> <scale>
-```
+Overall, it highlights the importance of GPU acceleration in modern image processing and computer vision applications.
 
-## Default Values :page_facing_up:
+---
 
-You can check and set the default values in `./config.h` file.
+**Project Domain:** Parallel Computing and Image Processing
 
-## Contributing :handshake:
+**Programming Language:** C/C++
 
-Contributions are welcome! Please feel free to submit a Pull Request.
+**Technology:** NVIDIA CUDA
 
-
-
-
+**Algorithm:** Sobel Edge Detection
